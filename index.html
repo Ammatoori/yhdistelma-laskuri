@@ -3,9 +3,19 @@
 <body><div class="app">
 <header><div class="brand"><span class="logo">L<span>+</span></span><div><h1>Lääke- ja infuusiolaskuri</h1><p>Lääkeannokset · nestetarve · infuusio</p></div></div><div class="topright"><span id="connection">● Online</span><button id="theme" class="iconbtn" aria-label="Vaihda väriteema">◐</button></div></header>
 <div class="notice"><strong>ITSENÄINEN TESTIVERSIO · EI KLIINISEEN KÄYTTÖÖN</strong><span>Excelistä siirretyt laskentatiedot vaativat riippumattoman tarkistuksen ennen potilaskäyttöä.</span></div>
-<main><section class="patient panel"><div class="sectionhead"><h2>Potilastiedot</h2><span class="muted">Laskennan lähtötiedot</span></div><div class="patientgrid"><label>Paino <span class="required-mark" aria-label="pakollinen">*</span> <span>kg</span><input id="weight" inputmode="decimal" type="text" autocomplete="off" placeholder="Esim. 15"></label><label>Ikä <span>vuotta (valinnainen)</span><input id="age" inputmode="decimal" type="number" min="0" step="0.1" placeholder="Esim. 3"></label></div><p id="weightError" class="error" role="alert"></p></section>
-<nav class="tabs" aria-label="Laskurityyppi"><button class="tab active" data-tab="drug" aria-selected="true">Lääkeannokset</button><button class="tab" data-tab="fluid" aria-selected="false">Nestetarve</button><button class="tab" data-tab="infusion" aria-selected="false">Jatkuva infuusio</button></nav>
-<section id="drugTab" class="panel content"><div class="sectionhead"><h2>Valitse lääke</h2><span id="count" class="muted"></span></div><label class="field">Lääkeryhmä<select id="category"></select></label><label class="field">Lääke<select id="drug"></select></label>
+<main>
+<section id="homeView" class="homeview" aria-label="Valitse laskuriryhmä">
+ <h2>Valitse laskurit</h2>
+ <p class="muted">Valitse laskuriryhmä jatkaaksesi.</p>
+ <div class="home-actions">
+  <a class="home-action" href="#lasten"><span class="home-action-title">Lasten laskurit</span><span class="home-action-subtitle">Lääkeannokset ja nestetarve</span></a>
+  <a class="home-action" href="#infuusio"><span class="home-action-title">Infuusiolaskurit</span><span class="home-action-subtitle">Jatkuva infuusio</span></a>
+ </div>
+</section>
+<nav id="groupNavigation" class="group-navigation hidden" aria-label="Palaa alkuun"><a href="#" class="back-home">← Takaisin etusivulle</a><strong id="groupTitle"></strong></nav>
+<section class="patient panel hidden"><div class="sectionhead"><h2>Potilastiedot</h2><span class="muted">Laskennan lähtötiedot</span></div><div class="patientgrid"><label>Paino <span class="required-mark" aria-label="pakollinen">*</span> <span>kg</span><input id="weight" inputmode="decimal" type="text" autocomplete="off" placeholder="Esim. 15"></label><label>Ikä <span>vuotta (valinnainen)</span><input id="age" inputmode="decimal" type="number" min="0" step="0.1" placeholder="Esim. 3"></label></div><p id="weightError" class="error" role="alert"></p></section>
+<nav class="tabs hidden" aria-label="Lasten laskurit"><button class="tab active" data-tab="drug" aria-selected="true">Lääkeannokset</button><button class="tab" data-tab="fluid" aria-selected="false">Nestetarve</button></nav>
+<section id="drugTab" class="panel content hidden"><div class="sectionhead"><h2>Valitse lääke</h2><span id="count" class="muted"></span></div><label class="field">Lääkeryhmä<select id="category"></select></label><label class="field">Lääke<select id="drug"></select></label>
 <div id="drugResult" aria-live="polite" class="result"></div></section>
 <section id="fluidTab" class="panel content hidden"><h2>Nestetarve – Holliday–Segar</h2><p class="muted">Lähde: Taul1, solut I11:S19. Vuorokausitarve ja tuntinopeus ovat erillisiä Excel-kaavoja.</p><div id="fluidResult" aria-live="polite"></div><p class="smallnote">Perusnestetarve ei ole lääkkeen jatkuvan infuusion annostus. Lähteen tuntikaava yli 20 kg painolle on 60 ml/h + 1 ml/h jokaista 20 kg ylittävää kilogrammaa kohti.</p></section>
 <section id="infusionTab" class="panel content hidden">
