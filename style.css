@@ -34,3 +34,18 @@
 .inf-warning{padding:12px;background:var(--redbg);color:var(--red);font-weight:800;border-radius:12px}
 .inf-clear{margin:12px 0;padding:10px;border-radius:10px;background:var(--accentlight);color:var(--text);border:1px solid var(--line);font-weight:700}
 @media(max-width:360px){.inf-fields{grid-template-columns:1fr}}
+
+/* Separate landing view and calculator group pages */
+.homeview{padding:27px 4px 12px}
+.homeview h2{font-size:23px;margin:0 0 7px}
+.homeview>.muted{margin:0 0 20px}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home-action{min-height:180px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:19px;text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+.home-action:hover,.home-action:focus-visible{border-color:var(--accent);background:var(--accentlight);outline:none}
+.home-action-title{font-size:23px;font-weight:850;line-height:1.15}
+.home-action-subtitle{font-size:14px;line-height:1.4;color:var(--muted)}
+.group-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.back-home{font-size:14px;font-weight:750;color:var(--accent);text-decoration:none;padding:9px 0}
+.back-home:hover{text-decoration:underline}
+.group-navigation strong{font-size:15px}
+@media(max-width:540px){.home-actions{grid-template-columns:1fr}.home-action{min-height:137px;padding:22px}.home-action-title{font-size:22px}}
