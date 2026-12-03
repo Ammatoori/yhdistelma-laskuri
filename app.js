@@ -45,6 +45,8 @@ function renderViews(){
  $('groupNavigation').classList.toggle('hidden',home);
  $('groupTitle').textContent=children?'Lasten laskurit':infusion?'Infuusiolaskurit':'';
  document.querySelector('.patient').classList.toggle('hidden',home);
+ $('age').closest('label').classList.toggle('hidden',infusion);
+ document.querySelector('.patientgrid').classList.toggle('infusion-weight-only',infusion);
  document.querySelector('.tabs').classList.toggle('hidden',!children);
  $('drugTab').classList.toggle('hidden',!children||activeChildTab!=='drug');
  $('fluidTab').classList.toggle('hidden',!children||activeChildTab!=='fluid');
