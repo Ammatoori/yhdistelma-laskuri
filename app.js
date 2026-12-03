@@ -46,6 +46,7 @@ function renderViews(){
  $('groupTitle').textContent=children?'Lasten laskurit':infusion?'Infuusiolaskurit':'';
  document.querySelector('.patient').classList.toggle('hidden',home);
  $('age').closest('label').classList.toggle('hidden',infusion);
+ $('weight').placeholder=infusion?'Esim. 75':'Esim. 15';
  document.querySelector('.patientgrid').classList.toggle('infusion-weight-only',infusion);
  document.querySelector('.tabs').classList.toggle('hidden',!children);
  $('drugTab').classList.toggle('hidden',!children||activeChildTab!=='drug');
