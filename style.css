@@ -49,3 +49,6 @@
 .back-home:hover{text-decoration:underline}
 .group-navigation strong{font-size:15px}
 @media(max-width:540px){.home-actions{grid-template-columns:1fr}.home-action{min-height:137px;padding:22px}.home-action-title{font-size:22px}}
+
+/* Infuusiolaskurit is adult-focused: show only weight in patient inputs. */
+.patientgrid.infusion-weight-only{grid-template-columns:1fr}
