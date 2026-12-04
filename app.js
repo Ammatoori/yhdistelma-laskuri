@@ -45,9 +45,7 @@ function renderViews(){
  $('groupNavigation').classList.toggle('hidden',home);
  $('groupTitle').textContent=children?'Lasten laskurit':infusion?'Infuusiolaskurit':'';
  document.querySelector('.patient').classList.toggle('hidden',home);
- $('age').closest('label').classList.toggle('hidden',infusion);
  $('weight').placeholder=infusion?'Esim. 75':'Esim. 15';
- document.querySelector('.patientgrid').classList.toggle('infusion-weight-only',infusion);
  document.querySelector('.tabs').classList.toggle('hidden',!children);
  $('drugTab').classList.toggle('hidden',!children||activeChildTab!=='drug');
  $('fluidTab').classList.toggle('hidden',!children||activeChildTab!=='fluid');
@@ -58,7 +56,7 @@ function renderViews(){
 async function init(){loadSettings();updateStatus();window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);
  $('category').replaceChildren(...categories.map(c=>new Option(c,c)));try{const r=await fetch('./drugs.json');if(!r.ok)throw Error('Tietoa ei löydy');drugs=await r.json();selectDrug()}catch(e){$('drugResult').textContent='Lääkedata ei latautunut. Käytä verkkopalvelinta / GitHub Pagesia.'}
  $('category').addEventListener('change',selectDrug);$('drug').addEventListener('change',renderDrug);
- ['weight','age'].forEach(k=>$(k).addEventListener('input',()=>{renderDrug();renderFluid()}));
+ $('weight').addEventListener('input',()=>{renderDrug();renderFluid()});
  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{activeChildTab=b.dataset.tab;renderViews();}));
  window.addEventListener('hashchange',renderViews);
  renderViews();
