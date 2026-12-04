@@ -22,7 +22,7 @@ function infCalculate(){
  const idx=infEl('infDrug').value;
  if(idx===''){infEl('infDetails').textContent='';infEl('infDoseUnit').textContent='';return}
  const d=infusionDrugs[Number(idx)];
- infEl('infDetails').textContent='Vahvuus: '+infFmt(d.conc)+' '+d.concUnit+' · Lähteen annosväli: '+infFmt(d.min)+'–'+infFmt(d.max)+' '+d.unit;
+ infEl('infDetails').textContent='Vahvuus: '+infFmt(d.conc)+' '+d.concUnit+' · Annosväli: '+infFmt(d.min)+'–'+infFmt(d.max)+' '+d.unit;
  infEl('infDoseUnit').textContent='('+d.unit+')';
  const w=infParse(infEl('weight').value);
  if(!Number.isFinite(w)||w<=0||w>300){infEl('infError').textContent='Anna ensin kelvollinen paino (0–300 kg).';return}
@@ -36,7 +36,7 @@ function infCalculate(){
  const mgKgH=mgH/w,ugKgH=mgKgH*1000,ugKgMin=ugKgH/60;
  const lo=infToMgKgH(d.min,d.unit),hi=infToMgKgH(d.max,d.unit);
  const outside=mgKgH<lo-1e-12||mgKgH>hi+1e-12;
- infEl('infResult').innerHTML=(outside?'<div class="inf-warning" role="alert">VAROITUS: annos on lähteen suositusvälin ulkopuolella.</div>':'')+
+ infEl('infResult').innerHTML=(outside?'<div class="inf-warning" role="alert">VAROITUS: annos on suositusvälin ulkopuolella.</div>':'')+
  '<div class="inf-results">'+
  '<div class="tile"><span>Nopeus</span><strong>'+infFmt(mlH,3)+' ml/h</strong></div>'+
  '<div class="tile"><span>mg/h</span><strong>'+infFmt(mgH,4)+'</strong></div>'+
