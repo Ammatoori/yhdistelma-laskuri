@@ -52,3 +52,6 @@
 
 /* Infuusiolaskurit is adult-focused: show only weight in patient inputs. */
 .patientgrid.infusion-weight-only{grid-template-columns:1fr}
+
+/* Weight is the only patient input in both calculator groups. */
+.patientgrid{grid-template-columns:1fr}
